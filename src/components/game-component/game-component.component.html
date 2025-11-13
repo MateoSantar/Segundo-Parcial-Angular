@@ -1,0 +1,78 @@
+<div class="modalEdit" #modalEdit>
+    <div class="modalContent">
+        <div class="modalInput">
+            <label for="gameTitle">Titulo:</label>
+            <input type="text" id="gameTitle" [(ngModel)]="actualGame.title">
+        </div>
+        <div class="modalInput">
+            <label for="gameGenre">Genero:</label>
+            <input type="text" id="gameGenre" [(ngModel)]="actualGame.genre">
+        </div>
+        <div class="modalInput">
+            <label for="gameReleaseDate">Fecha de Lanzamiento:</label>
+            <input type="date" id="gameReleaseDate" [(ngModel)]="actualGame.releaseDate">
+        </div>
+        <div class="modalInput">
+            <label for="gameImage">Imagen URL:</label>
+            <input type="text" id="gameImage" [(ngModel)]="actualGame.imageUrl">
+        </div>
+        <div class="modalActions">
+            <button (click)="updateGame()">Guardar</button>
+            <button (click)="cancelUpdate()">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Titulo</th>
+            <th>Genero</th>
+            <th>Fecha de Lanzamiento</th>
+            <th>Caratula</th>
+            <th>Rating</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (game of games; track game.id; let i = $index) {
+        <tr>
+            <td>{{ game.id }}</td>
+            <td>{{ game.title }}</td>
+            <td>{{ game.genre }}</td>
+            <td>{{ game.releaseDate }}</td>
+            <td><img [src]="game.imageUrl" alt="Caratula" width="100"></td>
+            <td>{{ game.rating }}</td>
+            <td>
+                <div class="actionsDiv">
+                    <button (click)="showEditModal(game)">Editar</button>
+
+                    <button (click)="removeGame(game.id)">Eliminar</button>
+
+                </div>
+            </td>
+        </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="1"></td>
+            <td><input class="mt-2 p-2 rounded w-100" type="text" id="title" [(ngModel)]="newGame.title"
+                    placeholder="Titulo"></td>
+            <td><input class="mt-2 p-2 rounded w-100" type="text" id="genre" [(ngModel)]="newGame.genre"
+                    placeholder="Genero"></td>
+            <td><input class="mt-2 p-2 rounded w-100" type="date" id="releaseDate" [(ngModel)]="newGame.releaseDate"
+                    placeholder="Fecha de Lanzamiento" #releaseDateInput></td>
+            <td><input class="mt-2 p-2 rounded w-100" type="text" id="imageUrl" [(ngModel)]="newGame.imageUrl"
+                    placeholder="Imagen URL"></td>
+            <td><input class="mt-2 p-2 rounded w-100" type="number" id="rating" [(ngModel)]="newGame.rating"
+                    placeholder="Rating"></td>
+            <td>
+                <div class="d-flex justify-content-center">
+                    <button (click)="saveGame()" class="btn btn-primary">Agregar Juego</button>
+                </div>
+            </td>
+        </tr>
+    </tfoot>
+</table>
